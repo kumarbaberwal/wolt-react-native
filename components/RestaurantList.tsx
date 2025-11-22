@@ -16,6 +16,28 @@ export default function RestaurantList() {
     )
   }
 
+  if (error) {
+    return (
+      <View style={{
+        padding: 16,
+        alignItems: "center",
+        justifyContent: "center",
+      }}>
+        <Text style={{
+          marginBottom: 8,
+          color: Colors.dark,
+        }}>
+          Error loading restaurants
+        </Text>
+        <Text style={{
+          color: "#666",
+        }}>
+          {error instanceof Error ? error.message : "Please try again later"}
+        </Text>
+      </View>
+    )
+  }
+
   return (
     <>
       {restaurants?.map((item) => (
